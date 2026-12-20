@@ -23,7 +23,7 @@ website = "ashar.vercel.app"
 ### 🧳 Where I've been
 
 <!-- TRAVEL:START -->
-🌍 **60** countries · 🗽 **33** US states & territories · 🏙️ **204** cities · 🛬 **86** airports · ✈️ **54** airlines
+🌍 **60** countries · 🗽 **33** US states & territories · 🏙️ **206** cities · 🛬 **86** airports · ✈️ **54** airlines
 <!-- TRAVEL:END -->
 
 ---
