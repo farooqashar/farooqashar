@@ -19,4 +19,11 @@ studied = "Computer Science"
 hobbies = ["video games", "biking", "driving", "traveling", "watching YouTube", "tracking data"]
 website = "ashar.vercel.app"
 ```
+
+### 🧳 Where I've been
+
+<!-- TRAVEL:START -->
+Travel stats sync here automatically from Notion.
+<!-- TRAVEL:END -->
+
 ---

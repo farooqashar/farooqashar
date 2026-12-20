@@ -1,0 +1,32 @@
+name: Sync travel stats from Notion
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # weekly, Mondays about 6:17 AM New York time (cron is in UTC)
+  workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write            # lets the built-in token commit README/data changes
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull travel data from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 scripts/sync_travel.py
+
+      - name: Commit only if something changed
+        run: |
+          git add README.md data/travel.json
+          if git diff --cached --quiet; then
+            echo "No changes in Notion since last run."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update travel stats from Notion"
+          git push
