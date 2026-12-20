@@ -23,7 +23,7 @@ website = "ashar.vercel.app"
 ### 🧳 Where I've been
 
 <!-- TRAVEL:START -->
-Travel stats sync here automatically from Notion.
+🌍 **60** countries · 🗽 **33** US states & territories · 🏙️ **204** cities · 🛬 **86** airports · ✈️ **54** airlines
 <!-- TRAVEL:END -->
 
 ---
