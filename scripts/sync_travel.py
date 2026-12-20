@@ -75,8 +75,9 @@ def build_travel(fetch):
     """fetch(database_id, only_done) -> list of Notion rows."""
     travel = {}
     for key, cfg in DATABASES.items():
-        names = {title_of(row) for row in fetch(cfg["id"], cfg["status"])}
-        names.discard("")
+        # Count rows, not unique names: two different places can share a name
+        # (e.g. Cambridge, MA and Cambridge, UK).
+        names = [name for name in (title_of(row) for row in fetch(cfg["id"], cfg["status"])) if name]
         travel[key] = {"count": len(names), "names": sorted(names)}
     return travel
 
